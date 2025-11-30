@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Rank {
+  CEL
+  TEN_CEL
+  MAJ
+  CAP
+  TEN_1
+  TEN_2
+  ASP_OF
+  STEN
+  SGT_1
+  SGT_2
+  SGT_3
+  CB
+  SD_EP
+  SD_EV
+}
+
+model User {
+  id        Int        @id @default(autoincrement())
+  name      String
+  warName   String
+  rank      Rank
+  omSu      String
+  cpf       String     @unique
+  phone     String?
+  email     String?    @unique
+  vehicles  Vehicle[]
+  documents Document[]
+  stamps    Stamp[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model Vehicle {
+  id                         Int        @id @default(autoincrement())
+  model                      String
+  plate                      String     @unique
+  color                      String?
+  type                       String
+  licenseExpirationDate      DateTime
+  registrationExpirationDate DateTime?
+  user                       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId                     Int
+  stamps                     Stamp[]
+  documents                  Document[]
+  createdAt                  DateTime   @default(now())
+  updatedAt                  DateTime   @updatedAt
+}
+
+model Stamp {
+  id          Int      @id @default(autoincrement())
+  vehicle     Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  vehicleId   Int
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      Int
+  number      String   @unique
+  status      String   @default("pending")
+  reason      String?
+  docxPath    String?
+  generatedAt DateTime @default(now())
+}
+
+model Document {
+  id         Int      @id @default(autoincrement())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId     Int
+  vehicle    Vehicle? @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  vehicleId  Int?
+  docType    String
+  filename   String
+  path       String
+  uploadedAt DateTime @default(now())
+}
+
+model Admin {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+}
