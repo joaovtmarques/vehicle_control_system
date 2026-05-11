@@ -29,6 +29,7 @@ const omsu = [
   { id: 4, value: "QGBDAAMV", label: "QG Bda Amv" },
   { id: 5, value: "BASEADM", label: "Base Adm" },
   { id: 6, value: "CIACMDO_12", label: "12º Cia Cmdo Bda Amv" },
+  { id: 6, value: "CIAPREC_2", label: "2ª Cia Prec" },
 ];
 
 export default function HomePage() {
@@ -91,7 +92,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="bg-primary text-white py-6 shadow-lg">
+      <header className="w-full bg-primary text-white py-6 px-16 shadow-lg flex items-center justify-between">
         <div className="container mx-auto px-4 flex items-center space-x-5">
           <img src="6biamv.png" alt="6 BI Amv" className="scale-125" />
           <div>
@@ -101,6 +102,16 @@ export default function HomePage() {
             <p className="text-sm mt-2">Cadastro de Militares e Veículos</p>
           </div>
         </div>
+
+        <Button className="bg-secondary hover:bg-secondary/45">
+          <a
+            href="/api/files/declaracao.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Download da declaração
+          </a>
+        </Button>
       </header>
 
       <main className="container mx-auto px-4 py-8 max-w-4xl">
@@ -338,8 +349,12 @@ export default function HomePage() {
 
       <footer className="bg-footerBg py-6 mt-12">
         <div className="container mx-auto px-4 text-center text-sm text-gray-600">
-          <p>© 2025 6º BI Amv - Seção de Informática</p>
+          <p>© 2026 6º BI Amv - Seção de Informática</p>
           <p>secinfor6biamv@gmail.com</p>
+          <span className="text-xs opacity-85">
+            Desenvolvido por: João Vitor da Silva Marques -
+            https://github.com/joaovtmarques
+          </span>
         </div>
       </footer>
     </div>

@@ -164,7 +164,7 @@ export default function ApprovalsPage() {
                           ) => (
                             <li key={i}>
                               <a
-                                href={doc.path}
+                                href={`/api/files${doc.path}`}
                                 target="_blank"
                                 className="text-primary underline"
                               >
